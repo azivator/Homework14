@@ -27,20 +27,32 @@ public class ProductBasket {
     public int productBasketPrice(){
         int total = 0;
         for (int i = 0; i < count; i++) {
-            total += products[i].getProductPrice();
+            total += products[i].getPrice();
         }
         return total;
     }
     public void productBasketInfo(){
         if (count == 0) {
             System.out.println("в корзине пусто");
-        } else {
+            return;
+        }
+
+            int specialCount = 0;
             for (int i = 0; i < count; i++) {
                 System.out.println(products[i]);
-            }
-            System.out.println("Итого : "+ productBasketPrice());
+                if (products[i].isSpecial()) {
+                    specialCount++;
+                }
         }
-    }
+//        } else {
+//            for (int i = 0; i < count; i++) {
+//                System.out.println(products[i]);
+//            }
+
+            System.out.println("Итого: " + productBasketPrice());
+            System.out.println("Специальных товаров: " + specialCount);
+        }
+//    }
     public boolean isProductInBasket(String productName) {
         for (int i = 0; i < count; i++) {
             if (products[i].getProductName().equalsIgnoreCase(productName)) {
