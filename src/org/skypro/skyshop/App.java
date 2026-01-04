@@ -1,15 +1,20 @@
 package org.skypro.skyshop;
 
+import org.skypro.skyshop.Search.SearchEngine;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.Article.Searchable;
+import org.skypro.skyshop.Article.Article;
 
 public class App {
 
     public static void main(String[] args) {
 
+        System.out.println();
+        /// Создание продуктов
         Product moloko = new SimpleProduct("Молоко", 100);
         Product shokolad = new FixPriceProduct("Шоколад");
         Product peljmeni = new FixPriceProduct("Пельмени");
@@ -17,6 +22,38 @@ public class App {
         Product sirok = new SimpleProduct("Сырок", 15);
         Product pechenki = new DiscountedProduct("Печеньки", 20,25);
 
+        /// Search engine
+        SearchEngine searchEngine = new SearchEngine(20);
+        searchEngine.add(moloko);
+        searchEngine.add(shokolad);
+        searchEngine.add(peljmeni);
+        searchEngine.add(kvas);
+        searchEngine.add(sirok);
+        searchEngine.add(pechenki);
+
+        /// Создание Статьи
+        Article article1 = new Article(
+                "Как выбрать молоко",
+                "Обращайте внимание на срок годности, состав и жирность"
+        );
+
+        Article article2 = new Article(
+                "Про шоколад",
+                "Хороший шоколад содержит какао-масло, так же чем выше процент какао в шоколаде, тем он более горький"
+        );
+
+        /// добавление статей в Search engine
+        searchEngine.add(article1);
+        searchEngine.add(article2);
+
+        /// Проверяем вывод статей
+        System.out.println("Проверяем вывод статей:");
+        System.out.println();
+        System.out.println(article1);
+        System.out.println();
+        System.out.println(article2);
+
+        /// Создаём Product basket
         ProductBasket basket = new ProductBasket(5);
         basket.addProductToBasket(moloko);
         basket.addProductToBasket(kvas);
@@ -25,7 +62,6 @@ public class App {
 //        basket.addProductToBasket(sirok);
         basket.addProductToBasket(pechenki);
         System.out.println();
-
 
 ///// проверка продуктов
 //        System.out.println(moloko);
@@ -37,26 +73,51 @@ public class App {
 //        System.out.println();
 
         /// Выводим список продуктов в корзине
+        System.out.println("Выводим список продуктов в корзине:");
         basket.productBasketInfo();
         System.out.println();
 
         /// Проверяем, есть ли в корзине продукт
-        System.out.println("Есть ли Шоколад в корзине? " + basket.isProductInBasket("Шоколад"));
-        System.out.println("Есть ли Молоко в корзине? " + basket.isProductInBasket("Молоко"));
+        System.out.println("Проверяем, есть ли в корзине продукт:");
+        System.out.println("Есть ли Шоколад в корзине? -" + basket.isProductInBasket("Шоколад"));
+        System.out.println("Есть ли Молоко в корзине? -" + basket.isProductInBasket("Молоко"));
         System.out.println();
 
         /// Очищаем корзину
+        System.out.println("Очищаем корзину:");
         basket.clearBasket();
         System.out.println();
 
         /// Проверяем состояние корзины после очистки
+        System.out.println("Проверяем состояние корзины после очистки:");
         basket.productBasketInfo();
         System.out.println();
+
         /// Проверяем, есть ли в пустой корзине продукт
-        System.out.println("Есть ли Шоколад в корзине? " + basket.isProductInBasket("Шоколад"));
-        System.out.println("Есть ли Молоко в корзине? " + basket.isProductInBasket("Молоко"));
+        System.out.println("Проверяем, есть ли в пустой корзине продукт:");
+        System.out.println("Есть ли Шоколад в корзине? -" + basket.isProductInBasket("Шоколад"));
+        System.out.println("Есть ли Молоко в корзине? -" + basket.isProductInBasket("Молоко"));
         System.out.println();
 
+        /// проверка Search Engine
+        System.out.println("Результаты поиска по слову 'Молоко':");
+
+        Searchable[] result1 = searchEngine.search("Молоко");
+        for (Searchable item : result1) {
+            if (item != null) {
+                System.out.println(item.getStringRepresentation());
+            }
+        }
+        System.out.println();
+
+        System.out.println("Результаты поиска по слову 'Шоколад':");
+        Searchable[] result2 = searchEngine.search("Шоколад");
+        for (Searchable item : result2) {
+            if (item != null) {
+                System.out.println(item.getStringRepresentation());
+            }
+        }
+        System.out.println();
     }
 
 }
