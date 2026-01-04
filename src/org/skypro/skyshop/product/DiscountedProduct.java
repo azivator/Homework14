@@ -23,6 +23,6 @@ public class DiscountedProduct extends Product {
 
     @Override
     public String toString() {
-        return getProductName() + ": " + getPrice() + " (" + discountPercent + "%)";
+        return getProductName() + ": " + getPrice() + " ( С скидкой в " + discountPercent + "%)";
     }
 }
