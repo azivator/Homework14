@@ -6,11 +6,13 @@ public class ProductBasket {
     private Product[] products;
     private int count;
 
+    /// Создание корзины и принимаем её обЪём из Main
     public ProductBasket(int capacity){
         this.products = new Product[capacity];  // Массив с заданной ёмкостью
         this.count = 0;
     }
 
+    /// Добавление продукта в корзину
     public void addProductToBasket(Product product){
         if (count < products.length) {
             products[count] = product;
@@ -20,6 +22,8 @@ public class ProductBasket {
         }
 
     }
+
+    /// Подсчёт цены корзины
     public int productBasketPrice(){
         int total = 0;
         for (int i = 0; i < count; i++) {
@@ -27,6 +31,8 @@ public class ProductBasket {
         }
         return total;
     }
+
+    ///Подсчёт продуктов в корзине
     public void productBasketInfo(){
         if (count == 0) {
             System.out.println("в корзине пусто");
@@ -43,6 +49,7 @@ public class ProductBasket {
             System.out.println("Итого: " + productBasketPrice());
             System.out.println("Специальных товаров: " + specialCount);
         }
+        /// Проверка наличия конкретного продукта в корзине
     public boolean isProductInBasket(String productName) {
         for (int i = 0; i < count; i++) {
             if (products[i].getProductName().equalsIgnoreCase(productName)) {
@@ -51,6 +58,7 @@ public class ProductBasket {
         }
         return false;
     }
+    /// Очистка корзины
     public void clearBasket() {
         for (int i = 0; i < count; i++) {
             products[i] = null;

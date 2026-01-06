@@ -24,7 +24,7 @@ public class SearchEngine {
 
         System.out.println("Невозможно добавить объект в SearchEngine: массив переполнен");
     }
-
+    /// Поиск продуктов и статей
     public Searchable[] search(String query) {
         Searchable[] result = new Searchable[5];
 
@@ -50,5 +50,51 @@ public class SearchEngine {
         }
 
         return result;
+    }
+    /// Поиск самого подходящего результата
+    public Searchable findBestMatch(String search) throws BestResultNotFound {
+        if (search == null || search.isBlank()) {
+            throw new BestResultNotFound(search);
+        }
+
+        Searchable best = null;
+        int bestCount = 0;
+
+        for (Searchable item : items) {
+            if (item == null) {
+                continue;
+            }
+
+            int count = countOccurrences(item.getSearchTerm(), search);
+            if (count > bestCount) {
+                bestCount = count;
+                best = item;
+            }
+        }
+
+        if (best == null || bestCount == 0) {
+            throw new BestResultNotFound(search);
+        }
+
+        return best;
+    }
+
+    /// Подсчёт сходств
+    private int countOccurrences(String str, String substring) {
+        if (str == null || substring == null || substring.isEmpty()) {
+            return 0;
+        }
+
+        int count = 0;
+        int index = 0;
+        int foundIndex = str.indexOf(substring, index);
+
+        while (foundIndex != -1) {
+            count++;
+            index = foundIndex + substring.length();
+            foundIndex = str.indexOf(substring, index);
+        }
+
+        return count;
     }
 }
