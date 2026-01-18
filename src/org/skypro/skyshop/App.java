@@ -10,6 +10,8 @@ import org.skypro.skyshop.Article.Searchable;
 import org.skypro.skyshop.Article.Article;
 import org.skypro.skyshop.Search.BestResultNotFound;
 
+import java.util.List;
+
 public class App {
 
     public static void main(String[] args) {
@@ -56,7 +58,7 @@ public class App {
             System.out.println(article2);
 
             /// Создаём Product basket
-            ProductBasket basket = new ProductBasket(5);
+            ProductBasket basket = new ProductBasket();
 
             /// добавляем в корзину продукты
             basket.addProductToBasket(moloko);
@@ -87,6 +89,41 @@ public class App {
             System.out.println("Есть ли Молоко в корзине? -" + basket.isProductInBasket("Молоко"));
             System.out.println();
 
+            ///  удаление продукта по имени
+            System.out.println("Удаляем продукт 'Молоко' из корзины:");
+            List<Product> removedMilk = basket.removeProductsByName("Молоко");
+
+            if (removedMilk.isEmpty()) {
+                System.out.println("Список пуст");
+            } else {
+                System.out.println("Удалённые продукты:");
+                for (Product p : removedMilk) {
+                    System.out.println(p);
+                }
+            }
+
+            System.out.println();
+            System.out.println("Содержимое корзины после удаления:");
+            basket.productBasketInfo();
+            System.out.println();
+
+            /// Удаление несуществующего продукта
+            System.out.println("Удаляем несуществующий продукт 'Рыба':");
+            List<Product> removedFish = basket.removeProductsByName("Рыба");
+
+            if (removedFish.isEmpty()) {
+                System.out.println("Список пуст");
+            } else {
+                for (Product p : removedFish) {
+                    System.out.println(p);
+                }
+            }
+
+            System.out.println();
+            System.out.println("Содержимое корзины после попытки удаления:");
+            basket.productBasketInfo();
+            System.out.println();
+
             /// Очищаем корзину
             System.out.println("Очищаем корзину:");
             basket.clearBasket();
@@ -105,21 +142,16 @@ public class App {
 
             /// проверка Search Engine
             System.out.println("Результаты поиска по слову 'Молоко':");
-
-            Searchable[] result1 = searchEngine.search("Молоко");
+            List<Searchable> result1 = searchEngine.search("Молоко");
             for (Searchable item : result1) {
-                if (item != null) {
-                    System.out.println(item.getStringRepresentation());
-                }
+                System.out.println(item.getStringRepresentation());
             }
             System.out.println();
 
             System.out.println("Результаты поиска по слову 'Шоколад':");
-            Searchable[] result2 = searchEngine.search("Шоколад");
+            List<Searchable> result2 = searchEngine.search("Шоколад");
             for (Searchable item : result2) {
-                if (item != null) {
-                    System.out.println(item.getStringRepresentation());
-                }
+                System.out.println(item.getStringRepresentation());
             }
             System.out.println();
 
