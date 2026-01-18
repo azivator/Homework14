@@ -1,56 +1,43 @@
 package org.skypro.skyshop.Search;
 
 import org.skypro.skyshop.Article.Searchable;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SearchEngine {
 
-    private final Searchable[] items;
+    private final List<Searchable> items = new ArrayList<>();
 
     public SearchEngine(int capacity) {
-        this.items = new Searchable[capacity];
     }
 
     public void add(Searchable searchable) {
         if (searchable == null) {
             return;
         }
-
-        for (int i = 0; i < items.length; i++) {
-            if (items[i] == null) {
-                items[i] = searchable;
-                return;
-            }
-        }
-
-        System.out.println("Невозможно добавить объект в SearchEngine: массив переполнен");
+        items.add(searchable);
     }
+
     /// Поиск продуктов и статей
-    public Searchable[] search(String query) {
-        Searchable[] result = new Searchable[5];
+    public List<Searchable> search(String query) {
+        List<Searchable> result = new ArrayList<>();
 
         if (query == null || query.isBlank()) {
             return result;
         }
 
-        int found = 0;
-
-        for (int i = 0; i < items.length; i++) {
-            Searchable item = items[i];
+        for (Searchable item : items) {
             if (item == null) {
                 continue;
             }
-
             if (item.getSearchTerm().contains(query)) {
-                result[found++] = item;
-
-                if (found == 5) {
-                    break;
-                }
+                result.add(item);
             }
         }
 
         return result;
     }
+
     /// Поиск самого подходящего результата
     public Searchable findBestMatch(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {
