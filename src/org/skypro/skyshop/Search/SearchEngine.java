@@ -3,6 +3,8 @@ package org.skypro.skyshop.Search;
 import org.skypro.skyshop.Article.Searchable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
 
@@ -19,8 +21,9 @@ public class SearchEngine {
     }
 
     /// Поиск продуктов и статей
-    public List<Searchable> search(String query) {
-        List<Searchable> result = new ArrayList<>();
+    public Map<String, Searchable> search(String query) {
+
+        Map<String, Searchable> result = new TreeMap<>();
 
         if (query == null || query.isBlank()) {
             return result;
@@ -30,8 +33,9 @@ public class SearchEngine {
             if (item == null) {
                 continue;
             }
+
             if (item.getSearchTerm().contains(query)) {
-                result.add(item);
+                result.put(item.getName(), item);
             }
         }
 

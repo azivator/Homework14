@@ -1,30 +1,49 @@
 package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class ProductBasket {
 
-    private final List<Product> products = new ArrayList<>();
+    private final Map<String, List<Product>> products = new HashMap<>();
 
     /// Добавление продукта в корзину
     public void addProductToBasket(Product product) {
         if (product == null) {
             return;
         }
-        products.add(product);
+        String name = product.getProductName();
+        if (name == null || name.isBlank()) {
+            return;
+        }
+
+        /// получаем список по имени или создаём новый
+        List<Product> list =
+                products.computeIfAbsent(name, k -> new ArrayList<>());
+        list.add(product);
     }
 
-    /// Подсчёт цены корзины
+    /// Расчёт цены корзины
     public int productBasketPrice() {
         int sum = 0;
-        for (Product p : products) {
-            if (p != null) {
-                sum += p.getPrice();
+
+        /// перебираем все списки (values), затем каждый продукт внутри списка
+        for (List<Product> list : products.values()) {
+            if (list == null) {
+                continue;
+            }
+            for (Product p : list) {
+                if (p != null) {
+                    sum += p.getPrice();
+                }
             }
         }
+
         return sum;
     }
 
@@ -34,9 +53,16 @@ public class ProductBasket {
             System.out.println("Корзина пуста");
             return;
         }
-        for (Product p : products) {
-            System.out.println(p);
+
+        for (List<Product> list : products.values()) {
+            if (list == null) {
+                continue;
+            }
+            for (Product p : list) {
+                System.out.println(p);
+            }
         }
+
         System.out.println("Итого: " + productBasketPrice());
     }
 
@@ -46,14 +72,11 @@ public class ProductBasket {
             return false;
         }
 
-        for (Product product : products) {
-            if (product != null && product.getProductName().equalsIgnoreCase(productName)) {
-                return true;
-            }
-        }
-        return false;
+        List<Product> list = products.get(productName);
+        return list != null && !list.isEmpty();
     }
-/// удаление продукта из корзины по имени
+
+    /// Удаление продукта из корзины по имени
     public List<Product> removeProductsByName(String name) {
         List<Product> removed = new ArrayList<>();
 
@@ -61,21 +84,14 @@ public class ProductBasket {
             return removed;
         }
 
-        Iterator<Product> it = products.iterator();
-        while (it.hasNext()) {
-            Product p = it.next();
-            if (p != null && p.getProductName().equalsIgnoreCase(name)) {
-                removed.add(p);
-                it.remove();
-            }
+        List<Product> list = products.remove(name);
+        if (list != null) {
+            removed.addAll(list);
         }
 
         return removed;
     }
-
-    /// Очистка корзины
     public void clearBasket() {
         products.clear();
-        System.out.println("Корзина очищена");
     }
 }
