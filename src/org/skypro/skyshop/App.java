@@ -11,6 +11,7 @@ import org.skypro.skyshop.Article.Article;
 import org.skypro.skyshop.Search.BestResultNotFound;
 
 import java.util.List;
+import java.util.Map;
 
 public class App {
 
@@ -142,17 +143,21 @@ public class App {
 
             /// проверка Search Engine
             System.out.println("Результаты поиска по слову 'Молоко':");
-            List<Searchable> result1 = searchEngine.search("Молоко");
-            for (Searchable item : result1) {
-                System.out.println(item.getStringRepresentation());
-            }
+        Map<String, Searchable> result1 =
+                searchEngine.search("Молоко");
+
+        for (Searchable item : result1.values()) {
+            System.out.println(item.getStringRepresentation());
+        }
             System.out.println();
 
             System.out.println("Результаты поиска по слову 'Шоколад':");
-            List<Searchable> result2 = searchEngine.search("Шоколад");
-            for (Searchable item : result2) {
-                System.out.println(item.getStringRepresentation());
-            }
+        Map<String, Searchable> result2 =
+                searchEngine.search("Шоколад");
+
+        for (Searchable item : result2.values()) {
+            System.out.println(item.getStringRepresentation());
+        }
             System.out.println();
 
 ///  Проверка данных при создании продукта
