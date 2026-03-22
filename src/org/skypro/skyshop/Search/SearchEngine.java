@@ -1,14 +1,14 @@
 package org.skypro.skyshop.Search;
 
 import org.skypro.skyshop.Article.Searchable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class SearchEngine {
 
-    private final List<Searchable> items = new ArrayList<>();
+    private final Set<Searchable> items = new HashSet<>();
 
     public SearchEngine(int capacity) {
     }
@@ -21,9 +21,17 @@ public class SearchEngine {
     }
 
     /// Поиск продуктов и статей
-    public Map<String, Searchable> search(String query) {
-
-        Map<String, Searchable> result = new TreeMap<>();
+    public Set<Searchable> search(String query) {
+        Set<Searchable> result = new TreeSet<>(new Comparator<Searchable>() {
+            @Override
+            public int compare(Searchable o1, Searchable o2) {
+                int lengthCompare = Integer.compare(o2.getName().length(), o1.getName().length());
+                if (lengthCompare != 0) {
+                    return lengthCompare;
+                }
+                return o1.getName().compareTo(o2.getName());
+            }
+        });
 
         if (query == null || query.isBlank()) {
             return result;
@@ -35,7 +43,7 @@ public class SearchEngine {
             }
 
             if (item.getSearchTerm().contains(query)) {
-                result.put(item.getName(), item);
+                result.add(item);
             }
         }
 

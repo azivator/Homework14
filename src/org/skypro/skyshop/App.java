@@ -1,3 +1,5 @@
+/// Java Collections Framework: Set
+
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.Search.SearchEngine;
@@ -12,6 +14,7 @@ import org.skypro.skyshop.Search.BestResultNotFound;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class App {
 
@@ -143,19 +146,19 @@ public class App {
 
             /// проверка Search Engine
             System.out.println("Результаты поиска по слову 'Молоко':");
-        Map<String, Searchable> result1 =
+        Set<Searchable> result1 =
                 searchEngine.search("Молоко");
 
-        for (Searchable item : result1.values()) {
+        for (Searchable item : result1) {
             System.out.println(item.getStringRepresentation());
         }
             System.out.println();
 
             System.out.println("Результаты поиска по слову 'Шоколад':");
-        Map<String, Searchable> result2 =
+        Set<Searchable> result2 =
                 searchEngine.search("Шоколад");
 
-        for (Searchable item : result2.values()) {
+        for (Searchable item : result2) {
             System.out.println(item.getStringRepresentation());
         }
             System.out.println();
