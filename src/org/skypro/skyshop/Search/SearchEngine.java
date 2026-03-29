@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
 
@@ -22,32 +23,31 @@ public class SearchEngine {
 
     /// Поиск продуктов и статей
     public Set<Searchable> search(String query) {
-        Set<Searchable> result = new TreeSet<>(new Comparator<Searchable>() {
-            @Override
-            public int compare(Searchable o1, Searchable o2) {
-                int lengthCompare = Integer.compare(o2.getName().length(), o1.getName().length());
-                if (lengthCompare != 0) {
-                    return lengthCompare;
-                }
-                return o1.getName().compareTo(o2.getName());
-            }
-        });
-
         if (query == null || query.isBlank()) {
-            return result;
+            return new TreeSet<>(
+                    (o1, o2) -> {
+                        int lengthCompare = Integer.compare(o2.getName().length(), o1.getName().length());
+                        if (lengthCompare != 0) {
+                            return lengthCompare;
+                        }
+                        return o1.getName().compareTo(o2.getName());
+                    }
+            );
         }
 
-        for (Searchable item : items) {
-            if (item == null) {
-                continue;
-            }
-
-            if (item.getSearchTerm().contains(query)) {
-                result.add(item);
-            }
-        }
-
-        return result;
+        return items.stream()
+                .filter(item -> item != null && item.getSearchTerm().contains(query))
+                .collect(Collectors.toCollection(() ->
+                        new TreeSet<>(
+                                (o1, o2) -> {
+                                    int lengthCompare = Integer.compare(o2.getName().length(), o1.getName().length());
+                                    if (lengthCompare != 0) {
+                                        return lengthCompare;
+                                    }
+                                    return o1.getName().compareTo(o2.getName());
+                                }
+                        )
+                ));
     }
 
     /// Поиск самого подходящего результата

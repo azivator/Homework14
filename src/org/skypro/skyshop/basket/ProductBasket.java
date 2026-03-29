@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Collection;
 
 public class ProductBasket {
 
@@ -30,21 +31,20 @@ public class ProductBasket {
 
     /// Расчёт цены корзины
     public int productBasketPrice() {
-        int sum = 0;
-
-        /// перебираем все списки (values), затем каждый продукт внутри списка
-        for (List<Product> list : products.values()) {
-            if (list == null) {
-                continue;
-            }
-            for (Product p : list) {
-                if (p != null) {
-                    sum += p.getPrice();
-                }
-            }
-        }
-
-        return sum;
+        return products.values().stream()
+                .filter(list -> list != null)
+                .flatMap(Collection::stream)
+                .filter(p -> p != null)
+                .mapToInt(Product::getPrice)
+                .sum();
+    }
+    /// Подсчёт специальных продуктов в корзине
+    private long getSpecialCount() {
+        return products.values().stream()
+                .filter(list -> list != null)
+                .flatMap(Collection::stream)
+                .filter(product -> product != null && product.isSpecial())
+                .count();
     }
 
     /// Вывод информации о корзине
@@ -54,16 +54,13 @@ public class ProductBasket {
             return;
         }
 
-        for (List<Product> list : products.values()) {
-            if (list == null) {
-                continue;
-            }
-            for (Product p : list) {
-                System.out.println(p);
-            }
-        }
+        products.values().stream()
+                .filter(list -> list != null)
+                .flatMap(Collection::stream)
+                .forEach(System.out::println);
 
         System.out.println("Итого: " + productBasketPrice());
+        System.out.println("Специальных товаров: " + getSpecialCount());
     }
 
     /// Проверка наличия конкретного продукта в корзине

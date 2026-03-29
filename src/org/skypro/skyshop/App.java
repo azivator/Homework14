@@ -1,4 +1,4 @@
-/// Java Collections Framework: Set
+/// Stream API и лямбда-выражения
 
 package org.skypro.skyshop;
 
